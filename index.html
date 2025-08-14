@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Avanzada</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .calculator {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            width: 100%;
+            max-width: 500px;
+            backdrop-filter: blur(10px);
+        }
+
+        .display {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: right;
+            font-size: 2em;
+            font-weight: bold;
+            color: #495057;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            word-wrap: break-word;
+            overflow: hidden;
+        }
+
+        .history {
+            font-size: 0.8em;
+            color: #6c757d;
+            margin-bottom: 10px;
+            min-height: 20px;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+            color: #495057;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-number {
+            background: #ffffff;
+            border: 2px solid #e9ecef;
+        }
+
+        .btn-operator {
+            background: #007bff;
+            color: white;
+        }
+
+        .btn-function {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-clear {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-equals {
+            background: #fd7e14;
+            color: white;
+            grid-column: span 2;
+        }
+
+        .btn-zero {
+            grid-column: span 2;
+        }
+
+        .advanced-panel {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border: 2px solid #e9ecef;
+        }
+
+        .advanced-panel h3 {
+            margin-bottom: 15px;
+            color: #495057;
+            text-align: center;
+        }
+
+        .advanced-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .btn-advanced {
+            padding: 10px;
+            font-size: 0.9em;
+            background: #6f42c1;
+            color: white;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #495057;
+            font-weight: bold;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+
+        .error {
+            color: #dc3545;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        .success {
+            color: #28a745;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 600px) {
+            .calculator {
+                padding: 20px;
+            }
+            
+            .display {
+                font-size: 1.5em;
+                padding: 15px;
+            }
+            
+            .btn {
+                padding: 12px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <div class="display">
+            <div>
+                <div class="history" id="history"></div>
+                <div id="current">0</div>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <button class="btn btn-clear" onclick="clearAll()">C</button>
+            <button class="btn btn-function" onclick="clearEntry()">CE</button>
+            <button class="btn btn-function" onclick="backspace()">⌫</button>
+            <button class="btn btn-operator" onclick="setOperation('/')">÷</button>
+            
+            <button class="btn btn-number" onclick="appendNumber('7')">7</button>
+            <button class="btn btn-number" onclick="appendNumber('8')">8</button>
+            <button class="btn btn-number" onclick="appendNumber('9')">9</button>
+            <button class="btn btn-operator" onclick="setOperation('*')">×</button>
+            
+            <button class="btn btn-number" onclick="appendNumber('4')">4</button>
+            <button class="btn btn-number" onclick="appendNumber('5')">5</button>
+            <button class="btn btn-number" onclick="appendNumber('6')">6</button>
+            <button class="btn btn-operator" onclick="setOperation('-')">−</button>
+            
+            <button class="btn btn-number" onclick="appendNumber('1')">1</button>
+            <button class="btn btn-number" onclick="appendNumber('2')">2</button>
+            <button class="btn btn-number" onclick="appendNumber('3')">3</button>
+            <button class="btn btn-operator" onclick="setOperation('+')">+</button>
+            
+            <button class="btn btn-number btn-zero" onclick="appendNumber('0')">0</button>
+            <button class="btn btn-number" onclick="appendDecimal()">.</button>
+            <button class="btn btn-equals" onclick="calculate()">=</button>
+        </div>
+
+        <div class="advanced-panel">
+            <h3>Funciones Avanzadas</h3>
+            <div class="advanced-buttons">
+                <button class="btn btn-advanced" onclick="showAdvancedInput('potencia')">x^y</button>
+                <button class="btn btn-advanced" onclick="showAdvancedInput('raiz')">√x</button>
+                <button class="btn btn-advanced" onclick="showAdvancedInput('factorial')">x!</button>
+                
+                <button class="btn btn-advanced" onclick="showAdvancedInput('seno')">sin</button>
+                <button class="btn btn-advanced" onclick="showAdvancedInput('coseno')">cos</button>
+                <button class="btn btn-advanced" onclick="showAdvancedInput('tangente')">tan</button>
+                
+                <button class="btn btn-advanced" onclick="showAdvancedInput('logaritmo')">log</button>
+                <button class="btn btn-advanced" onclick="showAdvancedInput('modulo')">mod</button>
+                <button class="btn btn-advanced" onclick="showAdvancedInput('absoluto')">|x|</button>
+            </div>
+
+            <div id="advancedInputs" style="display: none;">
+                <div class="input-group">
+                    <label id="inputLabel">Valor:</label>
+                    <input type="number" id="advancedInput" step="any">
+                </div>
+                <div class="input-group" id="secondInputGroup" style="display: none;">
+                    <label id="secondInputLabel">Segundo valor:</label>
+                    <input type="number" id="secondAdvancedInput" step="any">
+                </div>
+                <button class="btn btn-equals" onclick="executeAdvancedFunction()">Calcular</button>
+                <div id="advancedResult"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentNumber = '0';
+        let previousNumber = null;
+        let operation = null;
+        let shouldResetScreen = false;
+        let currentAdvancedFunction = null;
+
+        function updateDisplay() {
+            document.getElementById('current').textContent = currentNumber;
+        }
+
+        function updateHistory() {
+            const history = document.getElementById('history');
+            if (previousNumber !== null && operation !== null) {
+                history.textContent = `${previousNumber} ${getOperationSymbol(operation)}`;
+            } else {
+                history.textContent = '';
+            }
+        }
+
+        function getOperationSymbol(op) {
+            const symbols = {
+                '+': '+',
+                '-': '−',
+                '*': '×',
+                '/': '÷'
+            };
+            return symbols[op] || op;
+        }
+
+        function appendNumber(number) {
+            if (shouldResetScreen) {
+                currentNumber = '';
+                shouldResetScreen = false;
+            }
+            if (currentNumber === '0' && number !== '.') {
+                currentNumber = number;
+            } else {
+                currentNumber += number;
+            }
+            updateDisplay();
+        }
+
+        function appendDecimal() {
+            if (shouldResetScreen) {
+                currentNumber = '0.';
+                shouldResetScreen = false;
+            } else if (!currentNumber.includes('.')) {
+                currentNumber += '.';
+            }
+            updateDisplay();
+        }
+
+        function setOperation(op) {
+            if (operation !== null && !shouldResetScreen) {
+                calculate();
+            }
+            previousNumber = currentNumber;
+            operation = op;
+            shouldResetScreen = true;
+            updateHistory();
+        }
+
+        async function calculate() {
+            if (operation === null || shouldResetScreen) {
+                return;
+            }
+
+            const a = parseFloat(previousNumber);
+            const b = parseFloat(currentNumber);
+            let result;
+
+            try {
+                const response = await fetch(`http://localhost:8000/${getOperationEndpoint(operation)}?a=${a}&b=${b}`);
+                if (!response.ok) {
+                    throw new Error('Error en la operación');
+                }
+                const data = await response.json();
+                result = data.resultado;
+            } catch (error) {
+                alert('Error: ' + error.message);
+                return;
+            }
+
+            currentNumber = result.toString();
+            operation = null;
+            previousNumber = null;
+            shouldResetScreen = true;
+            updateDisplay();
+            updateHistory();
+        }
+
+        function getOperationEndpoint(op) {
+            const endpoints = {
+                '+': 'sumar',
+                '-': 'restar',
+                '*': 'multiplicar',
+                '/': 'dividir'
+            };
+            return endpoints[op];
+        }
+
+        function clearAll() {
+            currentNumber = '0';
+            previousNumber = null;
+            operation = null;
+            shouldResetScreen = false;
+            updateDisplay();
+            updateHistory();
+        }
+
+        function clearEntry() {
+            currentNumber = '0';
+            shouldResetScreen = false;
+            updateDisplay();
+        }
+
+        function backspace() {
+            if (currentNumber.length === 1) {
+                currentNumber = '0';
+            } else {
+                currentNumber = currentNumber.slice(0, -1);
+            }
+            updateDisplay();
+        }
+
+        function showAdvancedInput(func) {
+            currentAdvancedFunction = func;
+            const container = document.getElementById('advancedInputs');
+            const label = document.getElementById('inputLabel');
+            const secondGroup = document.getElementById('secondInputGroup');
+            const secondLabel = document.getElementById('secondInputLabel');
+
+            container.style.display = 'block';
+            document.getElementById('advancedResult').innerHTML = '';
+
+            const functionConfigs = {
+                'potencia': { label: 'Base:', secondLabel: 'Exponente:', needsSecond: true },
+                'raiz': { label: 'Número:', secondLabel: 'Índice (opcional):', needsSecond: true },
+                'factorial': { label: 'Número:', needsSecond: false },
+                'seno': { label: 'Ángulo (grados):', needsSecond: false },
+                'coseno': { label: 'Ángulo (grados):', needsSecond: false },
+                'tangente': { label: 'Ángulo (grados):', needsSecond: false },
+                'logaritmo': { label: 'Número:', secondLabel: 'Base (opcional):', needsSecond: true },
+                'modulo': { label: 'Dividendo:', secondLabel: 'Divisor:', needsSecond: true },
+                'absoluto': { label: 'Número:', needsSecond: false }
+            };
+
+            const config = functionConfigs[func];
+            label.textContent = config.label;
+            if (config.needsSecond) {
+                secondGroup.style.display = 'block';
+                secondLabel.textContent = config.secondLabel;
+            } else {
+                secondGroup.style.display = 'none';
+            }
+        }
+
+        async function executeAdvancedFunction() {
+            const input = document.getElementById('advancedInput').value;
+            const secondInput = document.getElementById('secondAdvancedInput').value;
+            const resultDiv = document.getElementById('advancedResult');
+
+            if (!input) {
+                resultDiv.innerHTML = '<div class="error">Por favor ingresa un valor</div>';
+                return;
+            }
+
+            try {
+                let url = `http://localhost:8000/${currentAdvancedFunction}?`;
+                
+                if (currentAdvancedFunction === 'potencia') {
+                    url += `base=${input}&exponente=${secondInput}`;
+                } else if (currentAdvancedFunction === 'raiz') {
+                    url += `numero=${input}`;
+                    if (secondInput) url += `&indice=${secondInput}`;
+                } else if (currentAdvancedFunction === 'factorial') {
+                    url += `n=${parseInt(input)}`;
+                } else if (['seno', 'coseno', 'tangente'].includes(currentAdvancedFunction)) {
+                    url += `angulo=${input}`;
+                } else if (currentAdvancedFunction === 'logaritmo') {
+                    url += `numero=${input}`;
+                    if (secondInput) url += `&base=${secondInput}`;
+                } else if (currentAdvancedFunction === 'modulo') {
+                    url += `a=${input}&b=${secondInput}`;
+                } else if (currentAdvancedFunction === 'absoluto') {
+                    url += `numero=${input}`;
+                }
+
+                const response = await fetch(url);
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.detail || 'Error en la operación');
+                }
+
+                const data = await response.json();
+                resultDiv.innerHTML = `<div class="success">Resultado: ${data.resultado}</div>`;
+                
+                // Actualizar la calculadora principal con el resultado
+                currentNumber = data.resultado.toString();
+                updateDisplay();
+                
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">Error: ${error.message}</div>`;
+            }
+        }
+
+        // Event listeners para teclado
+        document.addEventListener('keydown', (event) => {
+            const key = event.key;
+            
+            if (key >= '0' && key <= '9') {
+                appendNumber(key);
+            } else if (key === '.') {
+                appendDecimal();
+            } else if (key === '+') {
+                setOperation('+');
+            } else if (key === '-') {
+                setOperation('-');
+            } else if (key === '*') {
+                setOperation('*');
+            } else if (key === '/') {
+                setOperation('/');
+            } else if (key === 'Enter' || key === '=') {
+                calculate();
+            } else if (key === 'Escape') {
+                clearAll();
+            } else if (key === 'Backspace') {
+                backspace();
+            }
+        });
+
+        // Inicializar display
+        updateDisplay();
+    </script>
+</body>
+</html>
