@@ -73,8 +73,46 @@ a{color:var(--accent)}
 <p><strong>1. Borrador.</strong> Prepara, tú revisas. <strong>2. OK previo.</strong> Actúa solo tras tu aprobación. <strong>3. Solo con registro.</strong> Actúa y queda todo anotado para revisar después. Cada permiso sube por separado: que redacte bien no significa que pueda enviar.</p>
 <p>Y una última: revisa los permisos cada cierto tiempo. Los límites que pusiste el primer día se quedan cortos o largos; ajustarlos es tu trabajo de jefe.</p>
 
-<button class="btn" onclick="window.print()">Imprimir / guardar la checklist</button>
-<p><small>Marca las casillas en pantalla o imprímela y tenla junto al ordenador.</small></p>
+<button class="btn" id="guardar" type="button">Guardar la checklist</button>
+<p><small id="guardar-nota">Marca las casillas en pantalla y guárdala con tus marcas, o tenla junto al ordenador.</small></p>
+<script>
+document.getElementById('guardar').addEventListener('click', function () {
+  var nota = document.getElementById('guardar-nota');
+  try {
+    var copia = document.documentElement.cloneNode(true);
+    var originales = document.querySelectorAll('input[type=checkbox]');
+    var clones = copia.querySelectorAll('input[type=checkbox]');
+    originales.forEach(function (c, i) {
+      if (c.checked) { clones[i].setAttribute('checked', 'checked'); }
+      else { clones[i].removeAttribute('checked'); }
+    });
+    var btn = copia.querySelector('#guardar');
+    if (btn) { btn.remove(); }
+    var html = '<!DOCTYPE html>\n' + copia.outerHTML;
+    var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    var archivo = new File([blob], 'checklist-permisos-empleado-ia.html', { type: 'text/html' });
+    if (navigator.canShare && navigator.canShare({ files: [archivo] })) {
+      navigator.share({ files: [archivo], title: 'Checklist de permisos para tu primer empleado de IA' })
+        .then(function () { nota.textContent = 'Guardada. Ábrela cuando quieras, con tus marcas.'; })
+        .catch(function () { descargar(blob, nota); });
+    } else {
+      descargar(blob, nota);
+    }
+  } catch (e) {
+    nota.textContent = 'No se pudo guardar desde aquí. Haz una captura de pantalla o abre la página en tu navegador.';
+  }
+  function descargar(blob, nota) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'checklist-permisos-empleado-ia.html';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    nota.textContent = 'Descargada con tus marcas. Si no ves la descarga, abre la página en tu navegador.';
+  }
+});
+</script>
 
 <footer>
 <p>Dirijo una empresa con empleados de IA. Cada día, uno la lía; te enseño a ponerle límites, sin humo.</p>
