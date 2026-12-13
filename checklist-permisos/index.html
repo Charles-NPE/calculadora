@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checklist de permisos para tu primer empleado de IA</title>
+<meta name="description" content="Qué puede hacer tu primer empleado de IA solo, qué necesita tu OK y qué no debe tocar nunca. Sin humo.">
+<style>
+:root{--bg:#0f1115;--card:#1a1e27;--text:#f2f4f8;--muted:#a7b0c0;--accent:#ffb020;--green:#2ecc71;--amber:#ffb020;--red:#ff5a5a;--line:#2a3040}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+main{max-width:640px;margin:0 auto;padding:28px 18px 56px}
+.eyebrow{color:var(--accent);font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:1.9rem;line-height:1.15;margin:.4em 0}
+.lead{color:var(--muted);font-size:1.05rem}
+.rule{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:14px;padding:16px 18px;margin:24px 0}
+.rule strong{color:var(--accent)}
+h2{font-size:1.25rem;margin:34px 0 8px}
+p{margin:.5em 0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.95rem}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.g{background:var(--green)}.a{background:var(--amber)}.r{background:var(--red)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 18px;margin:14px 0}
+label{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+label:last-child{border-bottom:none}
+input[type=checkbox]{width:22px;height:22px;flex:0 0 auto;margin-top:2px;accent-color:var(--accent)}
+small{color:var(--muted);display:block}
+.btn{display:block;width:100%;padding:15px;border:0;border-radius:12px;background:var(--accent);color:#141414;font-size:1rem;font-weight:800;cursor:pointer;margin:22px 0 8px}
+footer{color:var(--muted);font-size:.9rem;margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+a{color:var(--accent)}
+@media print{body{background:#fff;color:#111}.card,.rule{background:#fff;border-color:#ccc}small,.lead,footer{color:#444}.btn{display:none}th,td,label{border-color:#ddd}}
+</style>
+</head>
+<body>
+<main>
+<p class="eyebrow">@charlessanchez.ai · Sin humo</p>
+<h1>Checklist de permisos para tu primer empleado de IA</h1>
+<p class="lead">Un empleado de IA no necesita todos los permisos el primer día. Necesita límites claros: qué puede hacer solo, qué necesita tu OK y qué no toca nunca.</p>
+
+<div class="rule"><strong>Regla de oro:</strong> si una acción no se puede deshacer, la IA prepara y tú apruebas. Enviar, borrar, gastar y publicar no se deshacen.</div>
+
+<h2>Los 6 permisos, en semáforo</h2>
+<table>
+<tr><th>Permiso</th><th>Nivel de partida</th><th>Cómo ponerle el límite</th></tr>
+<tr><td><strong>Acceder</strong><small>Leer correo, documentos, datos</small></td><td><span class="dot a"></span>Ámbar</td><td>Solo las carpetas y cuentas de su tarea. Nada de «acceso a todo por si acaso».</td></tr>
+<tr><td><strong>Enviar</strong><small>Correos, mensajes a clientes</small></td><td><span class="dot r"></span>Rojo → Ámbar</td><td>Empieza redactando borradores. Envío directo solo tras revisar destinatario y texto muchas veces sin fallos.</td></tr>
+<tr><td><strong>Borrar</strong><small>Archivos, registros, correos</small></td><td><span class="dot r"></span>Rojo</td><td>Nunca borra: propone qué borrar y lo mueves tú, o lo deja en una papelera recuperable.</td></tr>
+<tr><td><strong>Gastar</strong><small>Compras, suscripciones, anuncios</small></td><td><span class="dot r"></span>Rojo</td><td>Sin tarjeta ni límite «pequeño» al principio. Prepara el pedido; pagas tú.</td></tr>
+<tr><td><strong>Publicar</strong><small>Redes, web, precios</small></td><td><span class="dot a"></span>Ámbar</td><td>Prepara el contenido completo y tú das el OK al texto exacto antes de que salga.</td></tr>
+<tr><td><strong>Aprobar</strong><small>Dar por bueno trabajo de otros</small></td><td><span class="dot r"></span>Rojo</td><td>La IA no se aprueba a sí misma ni aprueba pagos, contratos o decisiones con coste.</td></tr>
+</table>
+
+<h2>Qué sí puede hacer solo (verde)</h2>
+<div class="card">
+<label><input type="checkbox"><span>Leer y resumir información que ya le has dado acceso.<small>Resúmenes, clasificar, buscar en tus documentos.</small></span></label>
+<label><input type="checkbox"><span>Preparar borradores: correos, textos, tablas, propuestas.<small>Borrador no es envío. Esa diferencia lo es todo.</small></span></label>
+<label><input type="checkbox"><span>Trabajar en copias, nunca sobre el original único.<small>Si la lía, se tira la copia y no pasa nada.</small></span></label>
+</div>
+
+<h2>Checklist antes de darle un permiso nuevo</h2>
+<div class="card">
+<label><input type="checkbox"><span>¿Puedo deshacerlo si sale mal? Si no, necesita mi OK cada vez.</span></label>
+<label><input type="checkbox"><span>¿El permiso está limitado a una tarea, carpeta o cuenta concreta?</span></label>
+<label><input type="checkbox"><span>¿Hay registro de lo que ha hecho, que yo pueda revisar?</span></label>
+<label><input type="checkbox"><span>¿Le he enseñado ejemplos de «esto sí» y «esto nunca»?</span></label>
+<label><input type="checkbox"><span>¿Sé cómo quitarle el permiso en un minuto si algo huele mal?</span></label>
+<label><input type="checkbox"><span>¿Ha acertado varias veces seguidas en modo borrador antes de subir de nivel?</span></label>
+</div>
+
+<h2>Cómo subir de nivel sin liarla</h2>
+<p><strong>1. Borrador.</strong> Prepara, tú revisas. <strong>2. OK previo.</strong> Actúa solo tras tu aprobación. <strong>3. Solo con registro.</strong> Actúa y queda todo anotado para revisar después. Cada permiso sube por separado: que redacte bien no significa que pueda enviar.</p>
+<p>Y una última: revisa los permisos cada cierto tiempo. Los límites que pusiste el primer día se quedan cortos o largos; ajustarlos es tu trabajo de jefe.</p>
+
+<button class="btn" onclick="window.print()">Imprimir / guardar la checklist</button>
+<p><small>Marca las casillas en pantalla o imprímela y tenla junto al ordenador.</small></p>
+
+<footer>
+<p>Dirijo una empresa con empleados de IA. Cada día, uno la lía; te enseño a ponerle límites, sin humo.</p>
+<p><a href="https://www.instagram.com/charlessanchez.ai/">@charlessanchez.ai en Instagram</a></p>
+</footer>
+</main>
+</body>
+</html>
